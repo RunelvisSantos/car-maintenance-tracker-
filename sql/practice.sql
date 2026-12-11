@@ -125,5 +125,55 @@ CREATE TABLE vehicles (
 	LEFT JOIN service_records s ON s.vehicle_id = v.id
 	GROUP BY v.id, v.make, v.model;
 
-	
+	CREATE TABLE service_types(
+id INTEGER PRIMARY KEY,
+name TEXT
+
+);
+
+INSERT INTO service_types (name)
+VALUES
+	('Oil Change'), ('Brake Pads'),('Tire rotation');
+
+SELECT * FROM service_types;
+
+UPDATE service_types
+SET name = 'Oil change'
+WHERE id = 1;
+
+select * FROM service_records;
+
+ALTER TABLE service_records 
+ADD COLUMN service_type_id INTEGER;
+
+ALTER TABLE service_records
+FOREIGN KEY (vehicle_id) REFERENCES vehicles(id),
+FOREIGN KEY (service_type_id) REFERENCES service_types(id);
+
+CREATE TABLE service_records (
+  id INTEGER PRIMARY KEY,
+  vehicle_id INTEGER,
+  service_type_id INTEGER,
+  service_date TEXT,
+  mileage INTEGER,
+  cost REAL,
+  FOREIGN KEY (vehicle_id) REFERENCES vehicles(id),
+  FOREIGN KEY (service_type_id) REFERENCES service_types(id)
+);
+
+select*from service_records;
+
+INSERT INTO service_records(vehicle_id, service_type_id, service_date, mileage, cost)
+VALUES
+	(1, 1, '2025-03-10', 118000, 45.00),
+	(1, 2, '2025-08-22', 121500, 180.00),
+	(2, 1, '2025-06-15', 64000, 50.00),
+	(4, 3, '2025-11-02', 70500, 30.00);
+
+SELECT v.make, v.model, t.name, s.service_date, s.cost
+FROM vehicles v
+JOIN service_records s ON s.vehicle_id = v.id
+JOIN service_types t ON t.id = s.service_type_id;
+
+
 	
