@@ -11,9 +11,10 @@
     <a href="{% url 'add_vehicle' %}">Add a vehicle</a>
     <ul>
         {% for vehicle in vehicles %}
-            <li>{{ vehicle }}</li>
-        {% empty %}
-            <li>No vehicles yet.</li>
+            <li>
+                {{ vehicle }}
+                <a href="{% url 'edit_vehicle' vehicle.pk %}">Edit</a>
+            </li>
         {% endfor %}
     </ul>
 </body>
