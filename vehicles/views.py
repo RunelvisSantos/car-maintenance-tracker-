@@ -1,8 +1,7 @@
 from django.shortcuts import render
-
-# Create your views here.
-from django.http import HttpResponse
+from .models import Vehicle
 
 
 def home(request):
-    return HttpResponse("Welcome to the garage")
+    vehicles = Vehicle.objects.all()
+    return render(request, "vehicles/home.html", {"vehicles": vehicles})
