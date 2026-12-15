@@ -1,14 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Garage</title>
-</head>
-<body>
+{% extends "vehicles/base.html" %}
 
-    <h1>Welcome to the Garage!</h1>
+{% block title %}My garage{% endblock %}
+
+{% block content %}
+    <h1>Welcome to the garage</h1>
     <a href="{% url 'add_vehicle' %}">Add a vehicle</a>
+    
+
     <ul>
         {% for vehicle in vehicles %}
             <li>
@@ -18,5 +16,5 @@
             </li>
         {% endfor %}
     </ul>
-</body>
-</html>
+    
+    {% endblock %}

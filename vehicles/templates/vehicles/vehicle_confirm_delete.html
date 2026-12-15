@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delete vehicle</title>
-</head>
-<body>
+{% extends "vehicles/base.html" %}
+
+{% block title %}Delete{% endblock %}
+
+{% block content %}
     <h1>Delete this vehicle?</h1>
     <p>{{ vehicle }}</p>
 
@@ -18,5 +15,5 @@
         <button type="submit">Cancel</button>
     </form>
 
-</body>
-</html>
+{% endblock %}
+
