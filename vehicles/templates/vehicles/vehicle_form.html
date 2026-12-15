@@ -1,11 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Add vehicle</title>
-</head>
-<body>
-    <h1>Add a vehicle</h1>
+{% extends "vehicles/base.html" %}
+
+{% block title %}Vehicle{% endblock %}
+
+{% block content %}
+    <h1>Vehicle</h1>
 
     <form method="post">
         {% csrf_token %}
@@ -16,5 +14,5 @@
     <form action = "{% url 'home' %}" method="get" style="display: inline;">
         <button type="submit">Back to the Garage</button>
     </form>
-</body>
-</html>
+    
+{% endblock %}
