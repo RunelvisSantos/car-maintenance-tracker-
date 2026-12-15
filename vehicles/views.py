@@ -29,3 +29,10 @@ def edit_vehicle(request, pk):
     else:
         form = VehicleForm(instance=vehicle)
     return render(request, "vehicles/vehicle_form.html", {"form": form})
+
+def delete_vehicle(request,pk):
+    vehicle = get_object_or_404(Vehicle, pk=pk)
+    if request.method == "POST":
+        vehicle.delete()
+        return redirect("home")
+    return render(request, "vehicles/vehicle_confirm_delete.html", {"vehicle": vehicle})
