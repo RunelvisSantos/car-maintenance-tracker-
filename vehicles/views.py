@@ -36,3 +36,12 @@ def delete_vehicle(request,pk):
         vehicle.delete()
         return redirect("home")
     return render(request, "vehicles/vehicle_confirm_delete.html", {"vehicle": vehicle})
+
+def vehicle_detail(request, pk):
+    vehicle = get_object_or_404(Vehicle, pk=pk)
+    records = vehicle.service_records.order_by("-service_date")
+    return render(
+        request, 
+        "vehicles/vehicle_detail.html",
+        {"vehicle": vehicle, "records": records},
+    )

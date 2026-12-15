@@ -10,7 +10,7 @@
     <ul>
         {% for vehicle in vehicles %}
             <li>
-                {{ vehicle }}
+                <a href="{% url 'vehicle_detail' vehicle.pk %}">{{ vehicle }}</a>
                 <a href="{% url 'edit_vehicle' vehicle.pk %}">Edit</a>
                 <a href="{% url 'delete_vehicle' vehicle.pk %}">Delete</a>
             </li>
