@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from .models import Vehicle
 from .forms import VehicleForm
+from .forms import ServiceRecordForm
 from django.shortcuts import render, redirect, get_object_or_404
 
 
@@ -45,3 +46,16 @@ def vehicle_detail(request, pk):
         "vehicles/vehicle_detail.html",
         {"vehicle": vehicle, "records": records},
     )
+
+def add_service_record(request, pk):
+    vehicle = get_object_or_404(Vehicle, pk=pk)
+    if request.method == "POST":
+        form = ServiceRecordForm(request.POST)
+        if form.is_valid():
+            record = form.save(commit=False)
+            record.vehicle = vehicle
+            record.save()
+            return redirect("vehicle_detail", pk=vehicle.pk)
+    else:
+        form = ServiceRecordForm()
+    return render(request, "vehicles/service_record_form.html", {"form": form, "vehicle": vehicle})
