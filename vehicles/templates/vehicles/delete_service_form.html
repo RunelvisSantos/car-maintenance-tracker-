@@ -1,0 +1,15 @@
+{% extends "vehicles/base.html" %}
+
+{% block title %}Delete service{% endblock %}
+
+{% block content %}
+    <h1>Delete a service for {{ vehicle }}</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <button type="submit">Delete</button>
+    </form>
+
+    <a href="{% url 'vehicle_detail' vehicle.pk %}">Back to the vehicle</a>
+{% endblock %}
