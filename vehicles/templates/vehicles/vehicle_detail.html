@@ -7,6 +7,7 @@
     <p>Mileage: {{ vehicle.mileage_km}} km</p>
 
     <h2>Service history</h2>
+    <a href="{% url 'add_service_record' vehicle.pk %}" class="button">Add service</a>
     <table>
         <tr>
             <th>Date</th>
@@ -14,12 +15,12 @@
             <th>Mileage (Km)</th>
             <th>Cost</th>
         </tr>
-        {% for recordd in records %}
+        {% for record in records %}
             <tr>
                 <td>{{ record.service_date}}</td>
-                <td>{{ record.service_tye}}</td>
+                <td>{{ record.service_type}}</td>
                 <td>{{ record.mileage_km}}</td>
-                <td>{{ record.Cost}}</td>
+                <td>{{ record.cost}}</td>
 
             </tr>
         {% empty %}
