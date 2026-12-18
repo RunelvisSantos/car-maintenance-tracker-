@@ -4,10 +4,12 @@
 
 {% block content %}
     <h1>{{ vehicle }}</h1>
+    <p>{{ record }}</p>
     <p>Mileage: {{ vehicle.mileage_km}} km</p>
-
+    
     <h2>Service history</h2>
     <a href="{% url 'add_service_record' vehicle.pk %}" class="button">Add service</a>
+    
     <table>
         <tr>
             <th>Date</th>
@@ -21,6 +23,11 @@
                 <td>{{ record.service_type}}</td>
                 <td>{{ record.mileage_km}}</td>
                 <td>{{ record.cost}}</td>
+                <td>
+                    <a href="{% url 'delete_service_record' record.pk %}" class="button">Remove service</a>
+                </td>
+                <td><a href="{% url 'edit_service' record.pk %}">Edit</a>
+                </td>
 
             </tr>
         {% empty %}
