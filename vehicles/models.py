@@ -1,4 +1,5 @@
 from django.db import models
+from django.conf import settings
 
 # Create your models here.
 
@@ -7,6 +8,13 @@ class Vehicle(models.Model):
     model = models.CharField(max_length=50)
     year = models.IntegerField()
     mileage_km = models.IntegerField()
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="vehicles",
+        null=True,
+        blank=True,
+    )
 
     def __str__(self):
         return f"{self.year} {self.make} {self.model}"

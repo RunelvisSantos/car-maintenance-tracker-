@@ -1,6 +1,7 @@
 from django.urls import path
 from . import views
 
+
 urlpatterns = [
     path("", views.home, name="home"),
     path("add/", views.add_vehicle, name="add_vehicle"),
@@ -10,5 +11,4 @@ urlpatterns = [
     path("<int:pk>/services/add/", views.add_service_record, name="add_service_record"),
     path("services/<int:pk>/delete/", views.delete_service_record, name="delete_service_record"),
     path("services/<int:pk>/edit/", views.edit_service, name="edit_service"),
-
 ]

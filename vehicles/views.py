@@ -4,25 +4,29 @@ from .forms import VehicleForm
 from .forms import ServiceRecordForm
 from .models import ServiceRecord
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
 
-
+@login_required
 def home(request):
-    vehicles = Vehicle.objects.all()
+    vehicles = Vehicle.objects.filter(owner=request.user)
     return render(request, "vehicles/home.html", {"vehicles": vehicles})
 
-
+@login_required
 def add_vehicle(request):
     if request.method == "POST":
         form = VehicleForm(request.POST)
         if form.is_valid():
-            form.save()
+            vehicle = form.save(commit=False)
+            vehicle.owner = request.user
+            vehicle.save()
             return redirect("home")
     else:
         form = VehicleForm()
     return render(request, "vehicles/vehicle_form.html", {"form": form})
 
+@login_required
 def edit_vehicle(request, pk):
-    vehicle = get_object_or_404(Vehicle, pk=pk)
+    vehicle = get_object_or_404(Vehicle, pk=pk, owner=request.user)
     if request.method == "POST":
         form = VehicleForm(request.POST, instance=vehicle)
         if form.is_valid():
@@ -32,15 +36,17 @@ def edit_vehicle(request, pk):
         form = VehicleForm(instance=vehicle)
     return render(request, "vehicles/vehicle_form.html", {"form": form})
 
+@login_required
 def delete_vehicle(request,pk):
-    vehicle = get_object_or_404(Vehicle, pk=pk)
+    vehicle = get_object_or_404(Vehicle, pk=pk, owner=request.user)
     if request.method == "POST":
         vehicle.delete()
         return redirect("home")
     return render(request, "vehicles/vehicle_confirm_delete.html", {"vehicle": vehicle})
 
+@login_required
 def vehicle_detail(request, pk):
-    vehicle = get_object_or_404(Vehicle, pk=pk)
+    vehicle = get_object_or_404(Vehicle, pk=pk, owner=request.user)
     records = vehicle.service_records.order_by("-service_date")
     return render(
         request, 
@@ -48,8 +54,9 @@ def vehicle_detail(request, pk):
         {"vehicle": vehicle, "records": records},
     )
 
+@login_required
 def add_service_record(request, pk):
-    vehicle = get_object_or_404(Vehicle, pk=pk)
+    vehicle = get_object_or_404(Vehicle, pk=pk, owner=request.user)
     if request.method == "POST":
         form = ServiceRecordForm(request.POST)
         if form.is_valid():
@@ -61,8 +68,9 @@ def add_service_record(request, pk):
         form = ServiceRecordForm()
     return render(request, "vehicles/service_record_form.html", {"form": form, "vehicle": vehicle})
 
+@login_required
 def delete_service_record(request, pk):
-    record = get_object_or_404(ServiceRecord, pk=pk)
+    record = get_object_or_404(ServiceRecord, pk=pk, vehicle__owner=request.user)
     vehicle = record.vehicle
     if request.method == "POST":
         record.delete()
@@ -73,8 +81,9 @@ def delete_service_record(request, pk):
         {"record": record, "vehicle": vehicle},
     )
 
+@login_required
 def edit_service(request, pk):
-    record = get_object_or_404(ServiceRecord, pk=pk)
+    record = get_object_or_404(ServiceRecord, pk=pk, vehicle__owner=request.user)
     vehicle = record.vehicle
     if request.method =="POST":
         form = ServiceRecordForm(request.POST, instance=record)
