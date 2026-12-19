@@ -13,12 +13,21 @@
     <a href="{% url 'home' %}">Garage</a>
 
         {% if user.is_authenticated %}
-            <span>Hi, {{ user.username }}</span>
-            <form method="post" action="{% url 'logout' %}" style="display: inline;">
-                {% csrf_token %}
-                <button type="submit">Log out</button>
-            </form>
-            
+            <div class="user-menu">
+                <button type="button" class="avatar" aria-label="User menu">
+                    {{ user.username|first|upper }}
+                </button>
+                <div class="dropdown">
+                    <span class="dropdown-name">{{ user.username }}</span>
+                    <a href="{% url 'password_change' %}">Change password</a>
+                    <a href="#">Change email</a>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </div>
+
         {% else %}
             <a href="{% url 'login' %}">Log in</a>
             <a href="{% url 'signup' %}">Sign up</a>
