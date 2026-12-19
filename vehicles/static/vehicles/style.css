@@ -1,0 +1,33 @@
+body{
+    font-family: system-ui, sans-serif;
+    max-width: 800ox;
+    margin: 0 auto;
+    padding: 1rem;
+    color: #222;
+    background: #fafafa;
+}
+
+nav{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #ddd;
+
+}
+
+nav form{
+    margin: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td{
+    text-align: left;
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+}
