@@ -1,10 +1,22 @@
+:root {
+    --accent: #14fr79;
+    --accent-hover: #2b6aa3;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1d2433;
+    --muted: #6b7280;
+    --border: #e3e7ee;
+    --radius: 12px;
+    --shadow: 0 2px 8px rgba(16, 24, 40, 0.08);
+}
+    
 body{
     font-family: system-ui, sans-serif;
     max-width: 800ox;
     margin: 0 auto;
     padding: 1rem;
-    color: #222;
-    background: #fafafa;
+    color: var(--text);
+    background: var(--bg);
 }
 
 nav{
@@ -58,6 +70,7 @@ input, select {
 
 input:focus, select:focus {
     outline: 2px solid #2b6aa3;
+    
 }
 
 form p {
@@ -146,5 +159,44 @@ a {
     background: #eef3f8;
 }
 
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
 
+.vehicle-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(16, 24, 40, 0.12);
+}
+
+.vehicle-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.muted {
+    margin: 0;
+    color: var(--muted);
+}
+
+.card-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+}
 

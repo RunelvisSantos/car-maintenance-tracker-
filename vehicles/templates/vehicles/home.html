@@ -7,14 +7,19 @@
     <a href="{% url 'add_vehicle' %}" class="button">Add a vehicle</a>
     
 
-    <ul>
+    <div class="vehicle-grid">
         {% for vehicle in vehicles %}
-            <li>
-                <a href="{% url 'vehicle_detail' vehicle.pk %}">{{ vehicle }}</a>
-                <a href="{% url 'edit_vehicle' vehicle.pk %}" class="button">Edit</a>
-                <a href="{% url 'delete_vehicle' vehicle.pk %}" class="button">Delete</a>
-            </li>
+            <div class="vehicle-card">
+                <a href="{% url 'vehicle_detail' vehicle.pk %}" class="vehicle-name">{{ vehicle }}</a>
+                <p class="muted">{{ vehicle.mileage_km }} km</p>
+                <div class="card-actions">
+                    <a href="{% url 'edit_vehicle' vehicle.pk %}" class="button">Edit</a>
+                    <a href="{% url 'delete_vehicle' vehicle.pk %}" class="button">Delete</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>No vehicles yet.</p>
         {% endfor %}
-    </ul>
+    </div>
     
-    {% endblock %}
+{% endblock %}
