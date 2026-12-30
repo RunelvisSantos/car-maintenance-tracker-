@@ -1,5 +1,5 @@
 :root {
-    --accent: #14fr79;
+    --accent: #1f4e79;
     --accent-hover: #2b6aa3;
     --bg: #f4f6f9;
     --card: #ffffff;
@@ -12,7 +12,7 @@
     
 body{
     font-family: system-ui, sans-serif;
-    max-width: 800ox;
+    max-width: 1000px;
     margin: 0 auto;
     padding: 1rem;
     color: var(--text);
@@ -26,8 +26,8 @@ nav{
     padding-bottom: 1rem;
     margin-bottom: 1.5rem;
     border-bottom: 1px solid #ddd;
-    background-color: beige;
-    font-family: system-ui, sans-serif;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
 }
 
 nav form{
@@ -48,9 +48,9 @@ th, td{
 .button, button{
     display: inline-block;
     padding: 8px 14px;
-    border: 1px solid #1f4e79;
+    border: 1px solid var(--accent);
     border-radius: 6px;
-    background: #1f4e79;
+    background: var(--accent);
     color: white;
     text-decoration: none;
     font-size: 1rem;
@@ -58,7 +58,7 @@ th, td{
 }
 
 .button:hover, button:hover{
-    background-color: #2b6aa3;
+    background-color: var(--accent-hover);
 }
 
 input, select {
@@ -77,26 +77,8 @@ form p {
     margin: 0 0 1rem;
 }
 
-ul {
-    list-style: none;
-    padding: 0;
-}
-
-li {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid #ddd;
-}
-
-li > :first-child {
-    margin-right: auto;
-    font-weight: 600;
-}
-
 a {
-    color: #1f4e79;
+    color: var(--accent);
 }
 
 .user-menu {
@@ -127,9 +109,10 @@ a {
     z-index: 10;
 }
 
-.user-menu:hover .dropdown,
-.user-menu:focus-within .dropdown {
-    display: block;
+.user-menu.open .dropdown { display: block; }
+
+@media (hover: hover) {
+    .user-menu:hover .dropdown { display: block; }
 }
 
 .dropdown-name {
